@@ -193,7 +193,7 @@ const Navbar = ({
 
     if (!query) return;
 
-    navigate(`/shop?search=${encodeURIComponent(query)}`);
+    navigate(`/products?search=${encodeURIComponent(query)}`);
 
     setSearch("");
     setMenuOpen(false);
@@ -210,10 +210,10 @@ const Navbar = ({
 
   // CATEGORY ROUTES
 
-  const getCategoryPath = (category) => `/shop?category=${category}`;
+  const getCategoryPath = (category) => `/products?category=${category}`;
 
   const getSubCategoryPath = (category, subCategory) =>
-    `/shop?category=${category}&subCategory=${subCategory}`;
+    `/products?category=${category}&subCategory=${subCategory}`;
 
   // ACTION ITEMS
 
@@ -388,19 +388,19 @@ const Navbar = ({
       >
         {item.name}
 
-        <FiChevronDown
-          size={14}
-          className="
-            transition-transform duration-200
-            group-hover:rotate-180
-          "
-        />
+        {item.subCategories?.length > 0 && (
+          <FiChevronDown
+            size={14}
+            className="transition-transform duration-200"
+          />
+        )}
       </NavLink>
 
       {/* DESKTOP DROPDOWN */}
 
-      <div
-        className="
+      {item.subCategories?.length > 0 && (
+        <div
+          className="
         absolute top-full left-1/2 -translate-x-1/2 pt-2
         opacity-0 invisible translate-y-2
         group-hover:opacity-100 group-hover:visible
@@ -410,25 +410,25 @@ const Navbar = ({
         group-focus-within:translate-y-0
         transition-all duration-200 z-50
       "
-      >
-        <div
-          className="
+        >
+          <div
+            className="
           w-[220px] rounded-xl
           bg-[var(--bg-card)]
           shadow-xl border border-[var(--border)]
           overflow-hidden
         "
-        >
-          <div
-            className="
+          >
+            <div
+              className="
             py-2 max-h-[350px] overflow-y-auto
           "
-          >
-            {item.subCategories.map((sub) => (
-              <Link
-                key={sub.slug}
-                to={getSubCategoryPath(item.category, sub.slug)}
-                className="
+            >
+              {item.subCategories.map((sub) => (
+                <Link
+                  key={sub.slug}
+                  to={getSubCategoryPath(item.category, sub.slug)}
+                  className="
                   flex items-center justify-between
                   px-4 py-2.5 text-[14px]
                   text-[var(--text-primary)]
@@ -436,16 +436,16 @@ const Navbar = ({
                   hover:bg-[var(--primary-light)]
                   transition-colors
                 "
-              >
-                {sub.name}
-              </Link>
-            ))}
+                >
+                  {sub.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
-
   // COMPONENT RETURN
 
   return (
@@ -584,56 +584,59 @@ const Navbar = ({
 
               {/* MORE */}
 
-              <div className="relative">
-                <button
-                  onClick={() => setMoreOpen(!moreOpen)}
-                  className="
-                    flex flex-col items-center gap-1
-                    text-[var(--text-primary)]
-                    hover:text-[var(--primary)]
-                  "
-                >
-                  <FiMoreHorizontal size={24} />
-                  <span className="text-xs font-medium">More</span>
-                </button>
+      
+{/* MORE */}
 
-                <AnimatePresence>
-                  {moreOpen && (
-                    <MotionDiv
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="
-                        absolute right-0 top-12 w-48
-                        rounded-xl
-                        bg-[var(--bg-card)]
-                        shadow-xl border border-[var(--border)]
-                        overflow-hidden
-                      "
-                    >
-                      {[
-                        { label: "About Us", path: "/about" },
-                        { label: "Contact Us", path: "/contact" },
-                        { label: "Our Shop", path: "/shop" },
-                      ].map((item) => (
-                        <Link
-                          key={item.path}
-                          to={item.path}
-                          onClick={() => setMoreOpen(false)}
-                          className="
-                            block px-4 py-3 text-sm
-                            text-[var(--text-secondary)]
-                            hover:bg-[var(--primary-light)]
-                            hover:text-[var(--primary)]
-                          "
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </MotionDiv>
-                  )}
-                </AnimatePresence>
-              </div>
+<div className="relative group">
+  <button
+    type="button"
+    className="
+      flex flex-col items-center gap-1
+      text-[var(--text-primary)]
+      hover:text-[var(--primary)]
+    "
+  >
+    <FiMoreHorizontal size={24} />
+    <span className="text-xs font-medium">More</span>
+  </button>
+
+  <MotionDiv
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
+    className="
+      absolute right-0 bottom-full -mb-32 w-36
+      rounded-xl
+      bg-[var(--bg-card)]
+      shadow-xl border border-[var(--border)]
+      overflow-hidden
+      z-50
+
+      opacity-0 invisible
+      group-hover:opacity-100
+      group-hover:visible
+      transition-all duration-200
+    "
+  >
+    {[
+      { label: "About Us", path: "/about" },
+      { label: "Contact Us", path: "/contact" },
+    ].map((item) => (
+      <Link
+        key={item.path}
+        to={item.path}
+        className="
+          block px-4 py-3 text-sm
+          text-[var(--text-secondary)]
+          hover:bg-[var(--primary-light)]
+          hover:text-[var(--primary)]
+        "
+      >
+        {item.label}
+      </Link>
+    ))}
+  </MotionDiv>
+</div>
+
             </div>
           </div>
         </div>
