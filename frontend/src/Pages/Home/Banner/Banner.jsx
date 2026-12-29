@@ -2,23 +2,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const SLIDES = [
-  { id: 1, src: "/banner/01.png", alt: "Bachai BD banner 1" },
-  { id: 2, src: "/banner/02.png", alt: "Bachai BD banner 2" },
+  { id: 1, src: "/banner/01.jpg", alt: "Bachai BD banner 1" },
+  { id: 2, src: "/banner/02.jpg", alt: "Bachai BD banner 2" },
   { id: 3, src: "/banner/03.jpg", alt: "Bachai BD banner 3" },
   { id: 4, src: "/banner/04.jpg", alt: "Bachai BD banner 4" },
   { id: 5, src: "/banner/05.jpg", alt: "Bachai BD banner 5" },
   { id: 6, src: "/banner/06.jpg", alt: "Bachai BD banner 6" },
-  { id: 7, src: "/banner/07.png", alt: "Bachai BD banner 7" },
+  { id: 7, src: "/banner/07.jpg", alt: "Bachai BD banner 7" },
+  { id: 8, src: "/banner/08.jpg", alt: "Bachai BD banner 8" },
 ];
 
 export default function Banner() {
   const autoplay = useRef(
     Autoplay({
-      delay: 2000,
+      delay: 3500,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
     })
@@ -28,7 +29,7 @@ export default function Banner() {
     {
       loop: true,
       align: "start",
-      duration: 30,
+      duration: 35,
     },
     [autoplay.current]
   );
@@ -74,7 +75,9 @@ export default function Banner() {
       className="
         relative w-full overflow-hidden
         bg-white md:bg-gray-100
-        h-[clamp(300px,32vw,520px)]
+        h-[190px]
+        sm:h-[240px]
+        md:h-[clamp(300px,32vw,520px)]
       "
     >
       {/* CAROUSEL */}
@@ -96,15 +99,15 @@ export default function Banner() {
               "
             >
 
-              {/* BLURRED BACKGROUND - DESKTOP ONLY */}
+              {/* DESKTOP BLURRED BACKGROUND */}
 
               <img
                 src={slide.src}
                 alt=""
                 aria-hidden="true"
                 className="
-                  hidden md:block
-                  absolute inset-0
+                  pointer-events-none
+                  absolute inset-0 hidden md:block
                   h-full w-full
                   object-cover
                   scale-110
@@ -114,18 +117,17 @@ export default function Banner() {
                 draggable={false}
               />
 
-              {/* BACKGROUND OVERLAY */}
+              {/* DESKTOP OVERLAY */}
 
               <div
                 className="
-                  absolute inset-0
-                  bg-white
-                  md:bg-black/10
-                  h-1/2 md:h-full
+                  pointer-events-none
+                  absolute inset-0 hidden md:block
+                  bg-black/10
                 "
               />
 
-              {/* ORIGINAL BANNER IMAGE */}
+              {/* MAIN BANNER IMAGE */}
 
               <motion.img
                 src={slide.src}
@@ -134,45 +136,36 @@ export default function Banner() {
                 fetchPriority={index === 0 ? "high" : "auto"}
                 draggable={false}
                 initial={false}
-                animate={
-                  selected === index
-                    ? {
-                        opacity: 1,
-                        scale: 1,
-                      }
-                    : {
-                        opacity: 0.95,
-                        scale: 1,
-                      }
-                }
+                animate={{
+                  opacity: selected === index ? 1 : 0.96,
+                  scale: selected === index ? 1 : 0.99,
+                }}
                 transition={{
-                  duration: 0.8,
+                  duration: 0.7,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="
                   absolute inset-0 z-10
-                  h-1/2 md:h-full
-                  w-full
-                  object-contain
-                  object-center
-                  select-none
+                  h-full w-full
+                 
                 "
               />
-
+ {/* object-contain
+                  object-center
+                  select-none ->those class is reduced*/}
             </div>
           ))}
 
         </div>
       </div>
 
-      {/* PROGRESS BAR */}
+      {/* TOP PROGRESS BAR */}
 
-      <div
-        className="
-          absolute left-0 right-0 top-0
-          z-30 h-[3px] bg-white/20
-        "
-      >
+      <div className="
+        absolute top-0 left-0 right-0
+        z-30 h-[3px]
+        bg-black/5
+      ">
         <motion.div
           key={selected}
           initial={{ width: 0 }}
@@ -193,19 +186,22 @@ export default function Banner() {
         whileTap={{ scale: 0.9 }}
         aria-label="Previous banner"
         className="
-          hidden md:flex
-          absolute left-3 top-1/2 z-30
+          absolute left-2 sm:left-4 md:left-6
+          top-1/2 z-30
           -translate-y-1/2
-          h-10 w-10 items-center justify-center
+          flex items-center justify-center
+          h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12
           rounded-full
-          border border-white/40
-          bg-white/70 text-gray-800
-          shadow-md backdrop-blur-md
-          transition hover:bg-white
-          lg:left-6 lg:h-12 lg:w-12
+          border border-white/60
+          bg-white/80
+          text-gray-800
+          shadow-lg
+          backdrop-blur-md
+          transition-colors
+          hover:bg-white
         "
       >
-        <FiChevronLeft size={25} />
+        <FiChevronLeft className="text-lg sm:text-xl md:text-2xl" />
       </motion.button>
 
       {/* NEXT BUTTON */}
@@ -217,40 +213,45 @@ export default function Banner() {
         whileTap={{ scale: 0.9 }}
         aria-label="Next banner"
         className="
-          hidden md:flex
-          absolute right-3 top-1/2 z-30
+          absolute right-2 sm:right-4 md:right-6
+          top-1/2 z-30
           -translate-y-1/2
-          h-10 w-10 items-center justify-center
+          flex items-center justify-center
+          h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12
           rounded-full
-          border border-white/40
-          bg-white/70 text-gray-800
-          shadow-md backdrop-blur-md
-          transition hover:bg-white
-          lg:right-6 lg:h-12 lg:w-12
+          border border-white/60
+          bg-white/80
+          text-gray-800
+          shadow-lg
+          backdrop-blur-md
+          transition-colors
+          hover:bg-white
         "
       >
-        <FiChevronRight size={25} />
+        <FiChevronRight className="text-lg sm:text-xl md:text-2xl" />
       </motion.button>
 
       {/* DOT INDICATORS */}
 
-      <div
-        className="
-          hidden md:flex
-          absolute bottom-4 left-1/2 z-30
-          -translate-x-1/2
-          items-center gap-2
-          rounded-full bg-black/25
-          px-3 py-2 backdrop-blur-md
-        "
-      >
+      <div className="
+        absolute bottom-2 sm:bottom-4
+        left-1/2 z-30
+        -translate-x-1/2
+        flex items-center gap-1.5 sm:gap-2
+        rounded-full
+        border border-white/20
+        bg-black/35
+        px-2.5 py-1.5 sm:px-3 sm:py-2
+        shadow-lg
+        backdrop-blur-md
+      ">
         {SLIDES.map((slide, index) => (
           <motion.button
             key={slide.id}
             type="button"
             onClick={() => scrollTo(index)}
             animate={{
-              width: selected === index ? 24 : 7,
+              width: selected === index ? 20 : 6,
               opacity: selected === index ? 1 : 0.55,
             }}
             transition={{
@@ -263,7 +264,8 @@ export default function Banner() {
               selected === index ? "true" : undefined
             }
             className="
-              h-[7px] rounded-full
+              h-[6px] sm:h-[7px]
+              rounded-full
               bg-white
             "
           />

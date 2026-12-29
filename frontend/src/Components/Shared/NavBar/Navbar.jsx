@@ -1,6 +1,3 @@
-
-
-
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -20,9 +17,19 @@ import {
   FiChevronDown,
 } from "react-icons/fi";
 
-//  CATEGORY DATA 
+// CATEGORY DATA
 
 const navItems = [
+  {
+    name: "Offer Zone",
+    category: "offer-zone",
+    subCategories: [],
+  },
+  {
+    name: "Combos",
+    category: "combos",
+    subCategories: [],
+  },
   {
     name: "Honey",
     category: "honey",
@@ -37,6 +44,11 @@ const navItems = [
     ],
   },
   {
+    name: "Gurr",
+    category: "gurr",
+    subCategories: [],
+  },
+  {
     name: "Oil & Ghee",
     category: "oil-ghee",
     subCategories: [
@@ -44,7 +56,7 @@ const navItems = [
       { name: "Mustard Oil", slug: "mustard-oil" },
       { name: "Olive Oil", slug: "olive-oil" },
       { name: "Coconut Oil", slug: "coconut-oil" },
-      { name: "Black Seed Oil", slug: "black-seed-oil" },
+      { name: "Black Seed (Kalojira) Oil", slug: "black-seed-oil" },
       { name: "Neem Oil", slug: "neem-oil" },
       { name: "Castor Oil", slug: "castor-oil" },
       { name: "Hair Care Oil", slug: "hair-care-oil" },
@@ -52,13 +64,18 @@ const navItems = [
     ],
   },
   {
-    name: "Nuts & Dry Fruits",
-    category: "nuts-dry-fruits",
+    name: "Nuts & Seeds",
+    category: "nuts-seeds",
     subCategories: [
       { name: "Honey Nuts", slug: "honey-nuts" },
       { name: "Dry Fruits", slug: "dry-fruits" },
       { name: "Golden Sweets", slug: "golden-sweets" },
       { name: "Date Barfi", slug: "date-barfi" },
+      { name: "Chia Seeds", slug: "chia-seeds" },
+      { name: "Isobgol Vusi", slug: "isobgol-vusi" },
+      { name: "Halim Dana", slug: "halim-dana" },
+      { name: "Tokma Dana", slug: "tokma-dana" },
+      { name: "Basil Seeds", slug: "basil-seeds" },
     ],
   },
   {
@@ -69,6 +86,8 @@ const navItems = [
       { name: "Hog Plum Pickle", slug: "hog-plum-pickle" },
       { name: "Mango Pickle", slug: "mango-pickle" },
       { name: "Olive Pickle", slug: "olive-pickle" },
+      { name: "Tamarind Pickle", slug: "tamarind-pickle" },
+      { name: "Mango Bar", slug: "mango-bar" },
     ],
   },
   {
@@ -83,6 +102,18 @@ const navItems = [
     ],
   },
   {
+    name: "Spices",
+    category: "spices",
+    subCategories: [
+      { name: "Black Seed (Kalojira)", slug: "black-seed" },
+      { name: "Turmeric Powder", slug: "turmeric" },
+      { name: "Red Chili Powder", slug: "red-chili" },
+      { name: "Coriander Powder", slug: "coriander" },
+      { name: "Cumin Powder", slug: "cumin" },
+      { name: "Premium Meat Masala", slug: "premium-meat-masala" },
+    ],
+  },
+  {
     name: "Vinegar",
     category: "vinegar",
     subCategories: [
@@ -90,19 +121,24 @@ const navItems = [
     ],
   },
   {
-    name: "Seeds",
-    category: "seeds",
+    name: "Flours & Lentils",
+    category: "flours-lentils",
     subCategories: [
-      { name: "Chia Seeds", slug: "chia-seeds" },
+      { name: "Flour", slug: "flour" },
+      { name: "Lentils", slug: "lentils" },
     ],
   },
-  {
-    name: "Spices",
-    category: "spices",
-    subCategories: [
-      { name: "Black Seed (Kalojira)", slug: "black-seed" },
-    ],
-  },
+  // {
+  //   name: "Seeds",
+  //   category: "seeds",
+  //   subCategories: [
+  //     { name: "Chia Seeds", slug: "chia-seeds" },
+  //     { name: "Isobgol Vusi", slug: "isobgol-vusi" },
+  //     { name: "Halim Dana", slug: "halim-dana" },
+  //     { name: "Tokma Dana", slug: "tokma-dana" },
+  //     { name: "Basil Seeds", slug: "basil-seeds" },
+  //   ],
+  // },
 ];
 
 const MotionDiv = motion.div;
@@ -121,7 +157,7 @@ const Navbar = ({
   const [search, setSearch] = useState("");
   const [openCategory, setOpenCategory] = useState(null);
 
-  //  CLOSE MENUS ON ESCAPE 
+  // CLOSE MENUS ON ESCAPE
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -135,12 +171,10 @@ const Navbar = ({
 
     window.addEventListener("keydown", handleEscape);
 
-    return () => {
-      window.removeEventListener("keydown", handleEscape);
-    };
+    return () => window.removeEventListener("keydown", handleEscape);
   }, []);
 
-  //  MOBILE SCROLL LOCK 
+  // MOBILE SCROLL LOCK
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -150,7 +184,7 @@ const Navbar = ({
     };
   }, [menuOpen]);
 
-  //  SEARCH 
+  // SEARCH
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -165,7 +199,7 @@ const Navbar = ({
     setMenuOpen(false);
   };
 
-  //  LOGOUT 
+  // LOGOUT
 
   const handleLogout = () => {
     onLogout?.();
@@ -174,17 +208,14 @@ const Navbar = ({
     setMenuOpen(false);
   };
 
-  //  CATEGORY ROUTES 
+  // CATEGORY ROUTES
 
-  const getCategoryPath = (category) => {
-    return `/shop?category=${category}`;
-  };
+  const getCategoryPath = (category) => `/shop?category=${category}`;
 
-  const getSubCategoryPath = (category, subCategory) => {
-    return `/shop?category=${category}&subCategory=${subCategory}`;
-  };
+  const getSubCategoryPath = (category, subCategory) =>
+    `/shop?category=${category}&subCategory=${subCategory}`;
 
-  //  ACTION ITEMS 
+  // ACTION ITEMS
 
   const actionItems = [
     {
@@ -206,15 +237,20 @@ const Navbar = ({
     },
   ];
 
-  //  SEARCH BAR 
+  // SEARCH BAR
 
   const SearchBar = ({ mobile = false }) => (
     <form
       onSubmit={handleSearch}
-      className={`flex items-center bg-[#F5F5F5] rounded-lg border border-transparent
-        focus-within:border-orange-400 focus-within:bg-white
+      className={`
+        flex items-center w-full
+        rounded-xl border border-[var(--border)]
+        bg-[var(--bg-secondary)]
+        focus-within:border-[var(--primary)]
+        focus-within:bg-[var(--bg-primary)]
         transition-all duration-200
-        ${mobile ? "w-full" : "w-full max-w-xl"}`}
+        ${mobile ? "w-full" : "max-w-xl"}
+      `}
     >
       <input
         type="search"
@@ -222,22 +258,29 @@ const Navbar = ({
         onChange={(event) => setSearch(event.target.value)}
         placeholder="Search products..."
         aria-label="Search products"
-        className="w-full bg-transparent px-4 py-3 text-sm
-          text-gray-800 outline-none placeholder:text-gray-400"
+        className="
+          w-full bg-transparent px-4 py-3
+          text-sm text-[var(--text-primary)]
+          outline-none
+          placeholder:text-[var(--text-muted)]
+        "
       />
 
       <button
         type="submit"
         aria-label="Search"
-        className="px-4 text-gray-700 hover:text-[#F58220]
-          transition-colors"
+        className="
+          px-4 text-[var(--text-secondary)]
+          hover:text-[var(--primary)]
+          transition-colors
+        "
       >
         <FiSearch size={21} />
       </button>
     </form>
   );
 
-  //  LOGO 
+  // LOGO
 
   const Logo = () => (
     <Link
@@ -247,9 +290,13 @@ const Navbar = ({
       aria-label="Bachai BD Home"
     >
       <span
-        className="flex items-center justify-center w-11 h-11
-          rounded-xl bg-[#FFF0E1] text-[#F58220]
-          group-hover:bg-[#FFE4C7] transition-colors"
+        className="
+          flex items-center justify-center
+          w-11 h-11 rounded-xl
+          bg-[var(--primary-light)]
+          group-hover:bg-[#FFE4C7]
+          transition-colors
+        "
       >
         <img
           src="/logo.png"
@@ -260,15 +307,19 @@ const Navbar = ({
 
       <span className="flex flex-col leading-tight">
         <span
-          className="text-xl font-extrabold tracking-tight
-            text-[#F58220]"
+          className="
+          text-xl font-extrabold tracking-tight
+          text-[var(--primary)]
+        "
         >
           BACHAI BD
         </span>
 
         <span
-          className="text-[9px] tracking-[2px]
-            text-gray-500 font-medium"
+          className="
+          text-[9px] tracking-[2px]
+          text-[var(--text-muted)] font-medium
+        "
         >
           NATURAL & HEALTHY
         </span>
@@ -276,7 +327,7 @@ const Navbar = ({
     </Link>
   );
 
-  //  ACTION BUTTON 
+  // ACTION BUTTON
 
   const ActionButton = ({ item }) => {
     const Icon = item.icon;
@@ -285,9 +336,12 @@ const Navbar = ({
       <Link
         to={item.path}
         aria-label={item.label}
-        className="relative flex flex-col items-center gap-1
-          text-[#17212B] hover:text-[#F58220]
-          transition-colors duration-200 group"
+        className="
+          relative flex flex-col items-center gap-1
+          text-[var(--text-primary)]
+          hover:text-[var(--primary)]
+          transition-colors duration-200 group
+        "
       >
         <span className="relative">
           <Icon
@@ -298,11 +352,13 @@ const Navbar = ({
 
           {item.count > 0 && (
             <span
-              className="absolute -top-2 -right-2
-                min-w-[17px] h-[17px] px-1
-                flex items-center justify-center
-                rounded-full bg-[#F58220] text-white
-                text-[10px] font-bold"
+              className="
+              absolute -top-2 -right-2
+              min-w-[17px] h-[17px] px-1
+              flex items-center justify-center
+              rounded-full bg-[var(--primary)]
+              text-white text-[10px] font-bold
+            "
             >
               {item.count > 99 ? "99+" : item.count}
             </span>
@@ -316,75 +372,72 @@ const Navbar = ({
     );
   };
 
-  //  DESKTOP CATEGORY ITEM 
+  // DESKTOP CATEGORY ITEM
 
   const DesktopCategory = ({ item }) => (
     <div className="relative group h-full flex items-center">
       <NavLink
         to={getCategoryPath(item.category)}
         className={({ isActive }) =>
-          `flex items-center gap-1.5 h-full shrink-0
+          `flex items-center gap-1 h-full shrink-0
           text-[13px] xl:text-[14px] font-medium
           transition-colors duration-200
-          group-hover:text-[#FFB36B]
-          ${isActive ? "text-[#FFB36B]" : "text-white"}`
+          group-hover:text-[var(--primary)]
+          ${isActive ? "text-[var(--primary)]" : "text-white"}`
         }
       >
         {item.name}
 
         <FiChevronDown
           size={14}
-          className="transition-transform duration-200
-            group-hover:rotate-180"
+          className="
+            transition-transform duration-200
+            group-hover:rotate-180
+          "
         />
       </NavLink>
 
-      {/* Desktop Dropdown */}
+      {/* DESKTOP DROPDOWN */}
 
       <div
-        className="absolute top-full left-0 pt-2
-          opacity-0 invisible translate-y-2
-          group-hover:opacity-100 group-hover:visible
-          group-hover:translate-y-0
-          group-focus-within:opacity-100
-          group-focus-within:visible
-          group-focus-within:translate-y-0
-          transition-all duration-200 z-50"
+        className="
+        absolute top-full left-1/2 -translate-x-1/2 pt-2
+        opacity-0 invisible translate-y-2
+        group-hover:opacity-100 group-hover:visible
+        group-hover:translate-y-0
+        group-focus-within:opacity-100
+        group-focus-within:visible
+        group-focus-within:translate-y-0
+        transition-all duration-200 z-50
+      "
       >
         <div
-          className="w-[260px] bg-white rounded-xl
-            shadow-xl border border-gray-100
-            overflow-hidden"
+          className="
+          w-[220px] rounded-xl
+          bg-[var(--bg-card)]
+          shadow-xl border border-[var(--border)]
+          overflow-hidden
+        "
         >
-          {/* <div className="px-4 py-3 bg-[#F8FAF8] border-b">
-            <Link
-              to={getCategoryPath(item.category)}
-              className="flex items-center justify-between
-                text-sm font-bold text-[#073B32]
-                hover:text-[#F58220] transition-colors"
-            >
-              All {item.name}
-
-              <FiChevronRight size={16} />
-            </Link>
-          </div> */}
-
-          <div className="py-2 max-h-[350px] overflow-y-auto">
+          <div
+            className="
+            py-2 max-h-[350px] overflow-y-auto
+          "
+          >
             {item.subCategories.map((sub) => (
               <Link
                 key={sub.slug}
                 to={getSubCategoryPath(item.category, sub.slug)}
-                className="flex items-center justify-between
-                  px-4 py-2.5 text-[13px]
-                  text-gray-600 hover:text-[#F58220]
-                  hover:bg-orange-50 transition-colors"
+                className="
+                  flex items-center justify-between
+                  px-4 py-2.5 text-[14px]
+                  text-[var(--text-primary)]
+                  hover:text-[var(--primary)]
+                  hover:bg-[var(--primary-light)]
+                  transition-colors
+                "
               >
                 {sub.name}
-
-                {/* <FiChevronRight
-                  size={14}
-                  className="opacity-0 group-hover:opacity-100"
-                /> */}
               </Link>
             ))}
           </div>
@@ -393,55 +446,70 @@ const Navbar = ({
     </div>
   );
 
-  //  COMPONENT RETURN 
+  // COMPONENT RETURN
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm font-sans">
+    <header
+      className="
+      sticky top-0 z-50
+      bg-[var(--bg-primary)]
+      shadow-sm font-sans
+    "
+    >
+      {/* DESKTOP MAIN HEADER */}
 
-      {/*  DESKTOP MAIN HEADER  */}
-
-      <div className="hidden lg:block border-b border-gray-100">
-        <div className="max-w-[1440px] mx-auto px-6 xl:px-10">
-          <div className="h-[94px] flex items-center justify-between gap-8">
-
+      <div
+        className="
+        hidden lg:block
+        border-b border-[var(--border)]
+      "
+      >
+        <div className="max-w-7xl mx-auto px-4 xl:px-6">
+          <div
+            className="
+            h-[94px] flex items-center
+            justify-between gap-8
+          "
+          >
             <Logo />
 
-            {/* Search */}
+            {/* SEARCH */}
 
             <div className="flex-1 flex justify-center">
               <SearchBar />
             </div>
 
-            {/* Desktop Actions */}
+            {/* DESKTOP ACTIONS */}
 
             <div className="flex items-center gap-7 xl:gap-9">
-
               <ActionButton item={actionItems[0]} />
 
-              {/* Account */}
+              {/* ACCOUNT */}
 
               <div className="relative">
                 {user ? (
                   <button
                     onClick={() => setProfileOpen(!profileOpen)}
-                    className="flex flex-col items-center gap-1
-                      text-gray-700 hover:text-[#F58220]"
+                    className="
+                      flex flex-col items-center gap-1
+                      text-[var(--text-primary)]
+                      hover:text-[var(--primary)]
+                    "
                   >
                     <FiUser size={23} />
-                    <span className="text-xs font-medium">
-                      Account
-                    </span>
+                    <span className="text-xs font-medium">Account</span>
                   </button>
                 ) : (
                   <Link
                     to="/login"
-                    className="flex flex-col items-center gap-1
-                      text-gray-700 hover:text-[#F58220]"
+                    className="
+                      flex flex-col items-center gap-1
+                      text-[var(--text-primary)]
+                      hover:text-[var(--primary)]
+                    "
                   >
                     <FiUser size={23} />
-                    <span className="text-xs font-medium">
-                     Login
-                    </span>
+                    <span className="text-xs font-medium">Login</span>
                   </Link>
                 )}
 
@@ -451,16 +519,34 @@ const Navbar = ({
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
-                      className="absolute right-0 top-12 w-52
-                        rounded-xl bg-white shadow-xl
-                        border border-gray-100 overflow-hidden"
+                      className="
+                        absolute right-0 top-12 w-52
+                        rounded-xl
+                        bg-[var(--bg-card)]
+                        shadow-xl border border-[var(--border)]
+                        overflow-hidden
+                      "
                     >
-                      <div className="px-4 py-3 border-b">
-                        <p className="font-semibold text-gray-800 text-sm">
+                      <div
+                        className="
+                        px-4 py-3
+                        border-b border-[var(--border)]
+                      "
+                      >
+                        <p
+                          className="
+                          font-semibold text-[var(--text-primary)]
+                          text-sm
+                        "
+                        >
                           {user.displayName || user.name || "My Account"}
                         </p>
 
-                        <p className="text-xs text-gray-500 truncate">
+                        <p
+                          className="
+                          text-xs text-[var(--text-muted)] truncate
+                        "
+                        >
                           {user.email}
                         </p>
                       </div>
@@ -468,17 +554,23 @@ const Navbar = ({
                       <Link
                         to="/dashboard"
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2 px-4 py-3
-                          text-sm text-gray-700 hover:bg-orange-50"
+                        className="
+                          flex items-center gap-2 px-4 py-3
+                          text-sm text-[var(--text-secondary)]
+                          hover:bg-[var(--primary-light)]
+                          hover:text-[var(--primary)]
+                        "
                       >
                         <FiUser /> My Dashboard
                       </Link>
 
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2
+                        className="
+                          w-full flex items-center gap-2
                           px-4 py-3 text-sm text-red-500
-                          hover:bg-red-50"
+                          hover:bg-red-50
+                        "
                       >
                         <FiLogOut /> Logout
                       </button>
@@ -490,13 +582,16 @@ const Navbar = ({
               <ActionButton item={actionItems[1]} />
               <ActionButton item={actionItems[2]} />
 
-              {/* More */}
+              {/* MORE */}
 
               <div className="relative">
                 <button
                   onClick={() => setMoreOpen(!moreOpen)}
-                  className="flex flex-col items-center gap-1
-                    text-gray-700 hover:text-[#F58220]"
+                  className="
+                    flex flex-col items-center gap-1
+                    text-[var(--text-primary)]
+                    hover:text-[var(--primary)]
+                  "
                 >
                   <FiMoreHorizontal size={24} />
                   <span className="text-xs font-medium">More</span>
@@ -508,9 +603,13 @@ const Navbar = ({
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
-                      className="absolute right-0 top-12 w-48
-                        rounded-xl bg-white shadow-xl
-                        border border-gray-100 overflow-hidden"
+                      className="
+                        absolute right-0 top-12 w-48
+                        rounded-xl
+                        bg-[var(--bg-card)]
+                        shadow-xl border border-[var(--border)]
+                        overflow-hidden
+                      "
                     >
                       {[
                         { label: "About Us", path: "/about" },
@@ -521,9 +620,12 @@ const Navbar = ({
                           key={item.path}
                           to={item.path}
                           onClick={() => setMoreOpen(false)}
-                          className="block px-4 py-3 text-sm
-                            text-gray-700 hover:bg-orange-50
-                            hover:text-[#F58220]"
+                          className="
+                            block px-4 py-3 text-sm
+                            text-[var(--text-secondary)]
+                            hover:bg-[var(--primary-light)]
+                            hover:text-[var(--primary)]
+                          "
                         >
                           {item.label}
                         </Link>
@@ -532,63 +634,71 @@ const Navbar = ({
                   )}
                 </AnimatePresence>
               </div>
-
             </div>
           </div>
         </div>
       </div>
 
-      {/*  DESKTOP CATEGORY NAVIGATION  */}
+      {/* DESKTOP CATEGORY NAVIGATION */}
 
       <nav
         aria-label="Product categories"
-        className="hidden lg:block bg-[#073B32] relative"
+        className="
+          hidden lg:block relative
+          bg-[var(--secondary)]
+        "
       >
-        <div className="max-w-[1440px] mx-auto px-6 xl:px-10">
+        <div className="max-w-7xl mx-auto px-4 xl:px-6">
           <div
-            className="h-[52px] flex items-center justify-between
-              gap-4 xl:gap-6"
+            className="
+            h-[52px] flex items-center
+            justify-between gap-2 xl:gap-4
+          "
           >
             {navItems.map((item) => (
-              <DesktopCategory
-                key={item.category}
-                item={item}
-              />
+              <DesktopCategory key={item.category} item={item} />
             ))}
           </div>
         </div>
       </nav>
 
-      {/*  MOBILE HEADER  */}
+      {/* MOBILE HEADER */}
 
       <div className="lg:hidden">
-
         <div
-          className="h-[68px] px-4 flex items-center
-            justify-between gap-3 border-b border-gray-100"
+          className="
+          h-[68px] px-4 flex items-center
+          justify-between gap-3
+          border-b border-[var(--border)]
+        "
         >
-          {/* Hamburger */}
+          {/* HAMBURGER */}
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="text-[#17212B] text-2xl
-              hover:text-[#F58220] transition-colors"
+            className="
+              text-[var(--text-primary)] text-2xl
+              hover:text-[var(--primary)]
+              transition-colors
+            "
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
 
           <Logo />
 
-          {/* Mobile Actions */}
+          {/* MOBILE ACTIONS */}
 
           <div className="flex items-center gap-3">
-
             <Link
               to="/track-order"
               aria-label="Track order"
-              className="text-[#17212B] hover:text-[#F58220]"
+              className="
+                text-[var(--text-primary)]
+                hover:text-[var(--primary)]
+              "
             >
               <FiMapPin size={21} />
             </Link>
@@ -596,7 +706,10 @@ const Navbar = ({
             <Link
               to={user ? "/dashboard" : "/login"}
               aria-label="Account"
-              className="text-[#17212B] hover:text-[#F58220]"
+              className="
+                text-[var(--text-primary)]
+                hover:text-[var(--primary)]
+              "
             >
               <FiUser size={21} />
             </Link>
@@ -604,8 +717,11 @@ const Navbar = ({
             <Link
               to="/wishlist"
               aria-label="Wishlist"
-              className="hidden sm:block text-[#17212B]
-                hover:text-[#F58220]"
+              className="
+                hidden sm:block
+                text-[var(--text-primary)]
+                hover:text-[var(--primary)]
+              "
             >
               <FiHeart size={21} />
             </Link>
@@ -613,17 +729,21 @@ const Navbar = ({
             <Link
               to="/cart"
               aria-label="Cart"
-              className="relative text-[#17212B]
-                hover:text-[#F58220]"
+              className="
+                relative text-[var(--text-primary)]
+                hover:text-[var(--primary)]
+              "
             >
               <FiShoppingCart size={22} />
 
               {cartCount > 0 && (
                 <span
-                  className="absolute -top-2 -right-2
-                    bg-[#F58220] text-white text-[9px]
-                    min-w-[16px] h-4 rounded-full
-                    flex items-center justify-center px-1"
+                  className="
+                  absolute -top-2 -right-2
+                  bg-[var(--primary)] text-white text-[9px]
+                  min-w-[16px] h-4 rounded-full
+                  flex items-center justify-center px-1
+                "
                 >
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
@@ -632,50 +752,62 @@ const Navbar = ({
           </div>
         </div>
 
-        {/* Mobile Search */}
+        {/* MOBILE SEARCH */}
 
         <div className="px-4 py-3">
           <SearchBar mobile />
         </div>
       </div>
 
-      {/*  MOBILE DRAWER  */}
+      {/* MOBILE DRAWER */}
 
       <AnimatePresence>
         {menuOpen && (
           <>
-            {/* Overlay */}
+            {/* OVERLAY */}
 
             <MotionDiv
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 top-[124px]
-                bg-black/40 lg:hidden z-40"
+              className="
+                fixed inset-0 top-[124px]
+                bg-black/40 lg:hidden z-40
+              "
             />
 
-            {/* Drawer */}
+            {/* DRAWER */}
 
             <MotionDiv
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="fixed top-[124px] bottom-0 left-0
-                w-[85%] max-w-[360px] bg-white
-                shadow-2xl overflow-y-auto z-50 lg:hidden"
+              className="
+                fixed top-[124px] bottom-0 left-0
+                w-[85%] max-w-[360px]
+                bg-[var(--bg-primary)]
+                shadow-2xl overflow-y-auto
+                z-50 lg:hidden
+              "
             >
+              {/* DRAWER ACCOUNT */}
 
-              {/* Drawer Account */}
-
-              <div className="bg-[#073B32] px-5 py-6 text-white">
+              <div
+                className="
+                bg-[var(--secondary)]
+                px-5 py-6 text-white
+              "
+              >
                 <div className="flex items-center justify-between">
-
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-11 h-11 rounded-full
-                        bg-white/15 flex items-center justify-center"
+                      className="
+                      w-11 h-11 rounded-full
+                      bg-white/15
+                      flex items-center justify-center
+                    "
                     >
                       <FiUser size={23} />
                     </div>
@@ -697,8 +829,11 @@ const Navbar = ({
                     <Link
                       to="/login"
                       onClick={() => setMenuOpen(false)}
-                      className="text-sm bg-[#F58220]
-                        px-3 py-2 rounded-lg"
+                      className="
+                        text-sm bg-[var(--primary)]
+                        px-3 py-2 rounded-lg
+                        hover:bg-[var(--primary-hover)]
+                      "
                     >
                       Login
                     </Link>
@@ -706,20 +841,34 @@ const Navbar = ({
                 </div>
               </div>
 
-              {/* Quick Links */}
+              {/* QUICK LINKS */}
 
-              <div className="p-4 border-b">
+              <div
+                className="
+                p-4 border-b border-[var(--border)]
+              "
+              >
                 <p
-                  className="text-xs font-bold uppercase
-                    tracking-wider text-gray-400 mb-3"
+                  className="
+                  text-xs font-bold uppercase tracking-wider
+                  text-[var(--text-muted)] mb-3
+                "
                 >
                   My Shopping
                 </p>
 
                 {[
-                  { label: "Track Order", path: "/track-order", icon: FiPackage },
+                  {
+                    label: "Track Order",
+                    path: "/track-order",
+                    icon: FiPackage,
+                  },
                   { label: "Wishlist", path: "/wishlist", icon: FiHeart },
-                  { label: "Shopping Cart", path: "/cart", icon: FiShoppingCart },
+                  {
+                    label: "Shopping Cart",
+                    path: "/cart",
+                    icon: FiShoppingCart,
+                  },
                 ].map((item) => {
                   const Icon = item.icon;
 
@@ -728,9 +877,12 @@ const Navbar = ({
                       key={item.path}
                       to={item.path}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between
-                        py-3 text-sm text-gray-700
-                        hover:text-[#F58220]"
+                      className="
+                        flex items-center justify-between
+                        py-3 text-sm
+                        text-[var(--text-secondary)]
+                        hover:text-[var(--primary)]
+                      "
                     >
                       <span className="flex items-center gap-3">
                         <Icon size={19} />
@@ -743,57 +895,65 @@ const Navbar = ({
                 })}
               </div>
 
-              {/* Categories Accordion */}
+              {/* CATEGORIES ACCORDION */}
 
               <div className="p-4">
-                {/* <p
-                  className="text-xs font-bold uppercase
-                    tracking-wider text-gray-400 mb-3"
+                <div
+                  className="
+                  divide-y divide-[var(--border)]
+                "
                 >
-                  Shop by Category
-                </p> */}
-
-                <div className="divide-y divide-gray-100">
                   {navItems.map((item) => {
                     const isOpen = openCategory === item.category;
 
                     return (
                       <div key={item.category}>
+                        {/* CATEGORY HEADER */}
 
-                        {/* Category Header */}
-
-                        <div className="flex items-center justify-between py-3">
-
+                        <div
+                          className="
+                          flex items-center justify-between py-3
+                        "
+                        >
                           <Link
                             to={getCategoryPath(item.category)}
                             onClick={() => setMenuOpen(false)}
-                            className="flex-1 text-sm font-semibold
-                              text-gray-800 hover:text-[#F58220]"
+                            className="
+                              flex-1 text-sm font-semibold
+                              text-[var(--text-primary)]
+                              hover:text-[var(--primary)]
+                            "
                           >
                             {item.name}
                           </Link>
 
-                          <button
-                            type="button"
-                            aria-label={`Toggle ${item.name} subcategories`}
-                            aria-expanded={isOpen}
-                            onClick={() =>
-                              setOpenCategory(
-                                isOpen ? null : item.category
-                              )
-                            }
-                            className="p-2 text-gray-500
-                              hover:text-[#F58220] transition-colors"
-                          >
-                            <FiChevronDown
-                              size={18}
-                              className={`transition-transform duration-200
-                                ${isOpen ? "rotate-180 text-[#F58220]" : ""}`}
-                            />
-                          </button>
+                          {item.subCategories?.length > 0 && (
+                            <button
+                              type="button"
+                              aria-label={`Toggle ${item.name} subcategories`}
+                              aria-expanded={isOpen}
+                              onClick={() =>
+                                setOpenCategory(isOpen ? null : item.category)
+                              }
+                              className="
+      p-2
+      text-[var(--text-secondary)]
+      hover:text-[var(--primary)]
+      transition-colors
+    "
+                            >
+                              <FiChevronDown
+                                size={18}
+                                className={`
+        transition-transform duration-200
+        ${isOpen ? "rotate-180 text-[var(--primary)]" : ""}
+      `}
+                              />
+                            </button>
+                          )}
                         </div>
 
-                        {/* Subcategory List */}
+                        {/* SUBCATEGORY LIST */}
 
                         <AnimatePresence>
                           {isOpen && (
@@ -805,28 +965,31 @@ const Navbar = ({
                               className="overflow-hidden"
                             >
                               <div
-                                className="ml-3 pl-4 pb-3
-                                  border-l-2 border-orange-100"
+                                className="
+                                ml-3 pl-4 pb-3
+                                border-l-2 border-[var(--primary-light)]
+                              "
                               >
                                 {item.subCategories.map((sub) => (
                                   <Link
                                     key={sub.slug}
                                     to={getSubCategoryPath(
                                       item.category,
-                                      sub.slug
+                                      sub.slug,
                                     )}
                                     onClick={() => {
                                       setMenuOpen(false);
                                       setOpenCategory(null);
                                     }}
-                                    className="flex items-center justify-between
-                                      py-2.5 text-[13px] text-gray-600
-                                      hover:text-[#F58220]
-                                      transition-colors"
+                                    className="
+                                      flex items-center justify-between
+                                      py-2.5 text-[13px]
+                                      text-[var(--text-secondary)]
+                                      hover:text-[var(--primary)]
+                                      transition-colors
+                                    "
                                   >
                                     {sub.name}
-
-                                    {/* <FiChevronRight size={14} /> */}
                                   </Link>
                                 ))}
                               </div>
@@ -839,14 +1002,21 @@ const Navbar = ({
                 </div>
               </div>
 
-              {/* Account Links */}
+              {/* ACCOUNT LINKS */}
 
-              <div className="p-4 border-t">
+              <div
+                className="
+                p-4 border-t border-[var(--border)]
+              "
+              >
                 <Link
                   to="/about"
                   onClick={() => setMenuOpen(false)}
-                  className="block py-2 text-sm text-gray-600
-                    hover:text-[#F58220]"
+                  className="
+                    block py-2 text-sm
+                    text-[var(--text-secondary)]
+                    hover:text-[var(--primary)]
+                  "
                 >
                   About Us
                 </Link>
@@ -854,8 +1024,11 @@ const Navbar = ({
                 <Link
                   to="/contact"
                   onClick={() => setMenuOpen(false)}
-                  className="block py-2 text-sm text-gray-600
-                    hover:text-[#F58220]"
+                  className="
+                    block py-2 text-sm
+                    text-[var(--text-secondary)]
+                    hover:text-[var(--primary)]
+                  "
                 >
                   Contact Us
                 </Link>
@@ -864,8 +1037,11 @@ const Navbar = ({
                   <Link
                     to="/dashboard"
                     onClick={() => setMenuOpen(false)}
-                    className="block py-2 text-sm text-gray-600
-                      hover:text-[#F58220]"
+                    className="
+                      block py-2 text-sm
+                      text-[var(--text-secondary)]
+                      hover:text-[var(--primary)]
+                    "
                   >
                     My Dashboard
                   </Link>
@@ -874,15 +1050,16 @@ const Navbar = ({
                 {user && (
                   <button
                     onClick={handleLogout}
-                    className="flex items-center gap-2
-                      py-3 text-sm text-red-500"
+                    className="
+                      flex items-center gap-2
+                      py-3 text-sm text-red-500
+                    "
                   >
                     <FiLogOut />
                     Logout
                   </button>
                 )}
               </div>
-
             </MotionDiv>
           </>
         )}

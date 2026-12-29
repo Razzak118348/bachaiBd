@@ -16,7 +16,7 @@ const Home = () => {
         autoplayDelay={2000}
         height="clamp(250px, 68vh, 760px)"
       />
-      
+   
     </div>
   );
 };
